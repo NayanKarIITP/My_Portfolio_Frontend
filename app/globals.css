@@ -5,41 +5,41 @@
 
 /* Night indigo palette with one lime accent (used sparingly). */
 :root {
-  --background: #110f2e;
-  --background-solid: #110f2e;
-  --foreground: #ecebff;
-  --card: #17143f;
-  --card-foreground: #ecebff;
-  --popover: #17143f;
-  --popover-foreground: #ecebff;
-  --primary: #d4f74c;
-  --primary-foreground: #110f2e;
-  --secondary: #201c55;
-  --secondary-foreground: #ecebff;
-  --muted: #221e58;
-  --muted-foreground: #aaa6d8;
-  --accent: #d4f74c;
-  --accent-foreground: #110f2e;
+  --background: #05070d;
+  --background-solid: #05070d;
+  --foreground: #e8f0ff;
+  --card: #0a0f1c;
+  --card-foreground: #e8f0ff;
+  --popover: #0a0f1c;
+  --popover-foreground: #e8f0ff;
+  --primary: #2f9bff;
+  --primary-foreground: #05070d;
+  --secondary: #0f1a33;
+  --secondary-foreground: #e8f0ff;
+  --muted: #101a2e;
+  --muted-foreground: #8fa3c4;
+  --accent: #2f9bff;
+  --accent-foreground: #05070d;
   --destructive: #f87171;
-  --destructive-foreground: #110f2e;
-  --border: rgba(170, 166, 216, 0.2);
-  --input: rgba(170, 166, 216, 0.28);
-  --ring: rgba(212, 247, 76, 0.55);
-  --chart-1: #d4f74c;
-  --chart-2: #9c8ff0;
+  --destructive-foreground: #05070d;
+  --border: rgba(143, 163, 196, 0.2);
+  --input: rgba(143, 163, 196, 0.28);
+  --ring: rgba(47, 155, 255, 0.55);
+  --chart-1: #2f9bff;
+  --chart-2: #5aa9ff;
   --chart-3: #f5b84c;
   --chart-4: #f87171;
   --chart-5: #6ee7b7;
   --radius: 0.25rem;
-  --sidebar: #110f2e;
-  --sidebar-foreground: #ecebff;
-  --sidebar-primary: #d4f74c;
-  --sidebar-primary-foreground: #110f2e;
-  --sidebar-accent: #201c55;
-  --sidebar-accent-foreground: #ecebff;
-  --sidebar-border: rgba(170, 166, 216, 0.2);
-  --sidebar-ring: rgba(212, 247, 76, 0.55);
-  --link: #c9c2ff;
+  --sidebar: #05070d;
+  --sidebar-foreground: #e8f0ff;
+  --sidebar-primary: #2f9bff;
+  --sidebar-primary-foreground: #05070d;
+  --sidebar-accent: #0f1a33;
+  --sidebar-accent-foreground: #e8f0ff;
+  --sidebar-border: rgba(143, 163, 196, 0.2);
+  --sidebar-ring: rgba(47, 155, 255, 0.55);
+  --link: #8cc8ff;
 }
 
 @theme inline {
@@ -94,7 +94,7 @@
     font-feature-settings: "ss01", "cv11";
   }
   ::selection {
-    background: rgba(212, 247, 76, 0.3);
+    background: rgba(47, 155, 255, 0.3);
     color: #ffffff;
   }
   :focus-visible {
@@ -112,7 +112,7 @@ html {
 .link {
   color: var(--link);
   text-decoration: underline;
-  text-decoration-color: rgba(201, 194, 255, 0.35);
+  text-decoration-color: rgba(140, 200, 255, 0.35);
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
   transition: text-decoration-color 0.15s;
@@ -124,7 +124,7 @@ html {
 /* Faint pixel-dot texture behind the whole page */
 .pixel-texture {
   background-color: var(--background);
-  background-image: radial-gradient(rgba(170, 166, 216, 0.09) 1px, transparent 1.2px);
+  background-image: radial-gradient(rgba(143, 163, 196, 0.09) 1px, transparent 1.2px);
   background-size: 6px 6px;
 }
 

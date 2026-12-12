@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { site } from "@/lib/site"
+import { CONTAINER } from "@/components/section-heading"
 
 const navItems = [
   { name: "Experience", href: "#experience" },
@@ -24,15 +25,15 @@ export function Navigation() {
   return (
     <header
       className={`sticky top-0 z-40 transition-colors duration-300 ${
-        scrolled ? "border-b border-border bg-[#110f2e]/90 backdrop-blur" : "border-b border-transparent bg-transparent"
+        scrolled ? "border-b border-border bg-[#05070d]/90 backdrop-blur" : "border-b border-transparent bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-14 max-w-[60rem] items-center justify-between gap-4 px-5 sm:px-8">
+      <nav className={`flex h-14 items-center justify-between gap-4 ${CONTAINER}`}>
         <a href="#top" className="font-serif text-xl font-medium tracking-tight text-white">
           {site.name}
         </a>
         <div className="flex items-center gap-5 text-sm">
-          <ul className="hidden items-center gap-6 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-[#d9d5ff] md:flex">
+          <ul className="hidden items-center gap-6 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-[#cfe3ff] md:flex">
             {navItems.map((item) => (
               <li key={item.name}>
                 <a href={item.href} className="transition-colors hover:text-white">
@@ -41,7 +42,7 @@ export function Navigation() {
               </li>
             ))}
           </ul>
-          <a href="#contact" className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-[#d9d5ff] hover:text-white md:hidden">
+          <a href="#contact" className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-[#cfe3ff] hover:text-white md:hidden">
             Contact
           </a>
           <a

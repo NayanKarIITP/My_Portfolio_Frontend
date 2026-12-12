@@ -13,7 +13,7 @@ export default function Home() {
     <>
       <Navigation />
       <HeroSection />
-      <main className="mx-auto max-w-[60rem] px-5 sm:px-8">
+      <main>
         <ExperienceSection />
         <ProjectsSection />
         <SkillsSection />

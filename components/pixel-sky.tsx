@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { BAYER, PALETTE, fbm, makeNoise } from "@/lib/pixel-art"
 
 /*
  * Generative pixel-art night sky: dithered gradient, drifting clouds, stars, two parallax ridges
@@ -12,65 +13,8 @@ import { useEffect, useRef } from "react"
  * single still frame when the visitor prefers reduced motion.
  */
 
-const PALETTE = [
-  [13, 11, 38],
-  [20, 17, 62],
-  [29, 25, 84],
-  [39, 33, 110],
-  [50, 42, 138],
-  [64, 54, 166],
-  [85, 72, 194],
-  [112, 98, 216],
-  [146, 134, 236],
-  [190, 182, 252],
-] as const
-const STAR = [236, 233, 255]
-const BEACON = [212, 247, 76]
-
-const BAYER = [
-  [0, 8, 2, 10],
-  [12, 4, 14, 6],
-  [3, 11, 1, 9],
-  [15, 7, 13, 5],
-].map((r) => r.map((v) => (v + 0.5) / 16))
-
-// Deterministic value noise so the scene looks the same on every visit.
-function makeNoise(seed: number) {
-  const perm = new Uint8Array(512)
-  const p = Array.from({ length: 256 }, (_, i) => i)
-  let s = seed
-  for (let i = 255; i > 0; i--) {
-    s = (s * 1664525 + 1013904223) >>> 0
-    const j = s % (i + 1)
-    ;[p[i], p[j]] = [p[j], p[i]]
-  }
-  for (let i = 0; i < 512; i++) perm[i] = p[i & 255]
-  const fade = (t: number) => t * t * (3 - 2 * t)
-  const rnd = (x: number, y: number) => perm[(perm[x & 255] + y) & 511] / 255
-  return (x: number, y: number) => {
-    const xi = Math.floor(x)
-    const yi = Math.floor(y)
-    const xf = fade(x - xi)
-    const yf = fade(y - yi)
-    const a = rnd(xi, yi)
-    const b = rnd(xi + 1, yi)
-    const c = rnd(xi, yi + 1)
-    const d = rnd(xi + 1, yi + 1)
-    return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf
-  }
-}
-
-function fbm(noise: (x: number, y: number) => number, x: number, y: number, octaves: number) {
-  let v = 0
-  let amp = 0.5
-  let f = 1
-  for (let i = 0; i < octaves; i++) {
-    v += amp * noise(x * f, y * f)
-    f *= 2
-    amp *= 0.5
-  }
-  return v / (1 - Math.pow(0.5, octaves))
-}
+const STAR = [226, 238, 255]
+const BEACON = [64, 180, 255]
 
 export function PixelSky({ className = "" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)

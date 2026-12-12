@@ -73,35 +73,38 @@ const jobs = [
 
 export function ExperienceSection() {
   return (
-    <Section id="experience" title="Experience">
-      <div className="space-y-12">
+    <Section id="experience" title="Experience" seed={11}>
+      <div className="divide-y divide-border">
         {jobs.map((job) => (
-          <article key={job.company}>
-            <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-              <h3 className="text-lg font-semibold">
-                {job.company}
-                <span className="font-normal text-muted-foreground"> · {job.role}</span>
-              </h3>
-              <p className="whitespace-nowrap text-sm tabular-nums text-muted-foreground">{job.period}</p>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              {job.where}
+          <article
+            key={job.company}
+            className="grid gap-4 py-10 first:pt-0 last:pb-0 lg:grid-cols-[17rem_1fr] lg:gap-12 xl:grid-cols-[20rem_1fr] xl:gap-16"
+          >
+            <div>
+              <h3 className="font-serif text-2xl font-medium lg:text-3xl">{job.company}</h3>
+              <p className="mt-1 font-semibold">{job.role}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{job.where}</p>
+              <p className="label mt-3 tabular-nums">{job.period}</p>
               {job.link && (
-                <>
-                  {" · "}
-                  <a href={job.link.url} target="_blank" rel="noopener noreferrer" className="link">
-                    {job.link.label}
-                  </a>
-                </>
+                <a
+                  href={job.link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link mt-3 inline-block text-sm"
+                >
+                  {job.link.label}
+                </a>
               )}
-            </p>
+            </div>
 
-            <ul className="mt-4 list-disc space-y-2.5 pl-5 leading-relaxed marker:text-muted-foreground/60 [&_code]:rounded [&_code]:bg-muted [&_code]:px-[3px] [&_code]:font-mono [&_code]:text-[0.85em]">
-              {job.points.map((p, i) => (
-                <li key={i}>{p}</li>
-              ))}
-            </ul>
-            <StackLine items={job.stack} />
+            <div className="min-w-0 max-w-[78ch]">
+              <ul className="list-disc space-y-3 pl-5 leading-relaxed marker:text-primary/70 [&_code]:rounded [&_code]:bg-muted [&_code]:px-[3px] [&_code]:font-mono [&_code]:text-[0.85em]">
+                {job.points.map((p, i) => (
+                  <li key={i}>{p}</li>
+                ))}
+              </ul>
+              <StackLine items={job.stack} />
+            </div>
           </article>
         ))}
       </div>
