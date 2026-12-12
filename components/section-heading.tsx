@@ -1,19 +1,24 @@
-"use client"
-
-import { motion } from "framer-motion"
-
-export function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; title: React.ReactNode; intro?: string }) {
+/** A page section: title in a narrow left column on desktop, content on the right (CV-style). */
+export function Section({
+  id,
+  title,
+  children,
+}: {
+  id: string
+  title: string
+  children: React.ReactNode
+}) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.6 }}
-      transition={{ duration: 0.5 }}
-      className="mb-12 max-w-2xl"
-    >
-      <p className="eyebrow mb-3">{eyebrow}</p>
-      <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
-      {intro && <p className="mt-4 text-muted-foreground">{intro}</p>}
-    </motion.div>
+    <section id={id} className="border-t border-border py-14 sm:py-16">
+      <div className="grid gap-6 md:grid-cols-[11rem_1fr] md:gap-10">
+        <h2 className="font-serif text-3xl font-medium tracking-tight md:text-[2rem]">{title}</h2>
+        <div className="min-w-0">{children}</div>
+      </div>
+    </section>
   )
+}
+
+/** Comma-separated tech list in muted text, instead of a row of pills. */
+export function StackLine({ items }: { items: string[] }) {
+  return <p className="mt-3 text-sm text-muted-foreground">{items.join(" · ")}</p>
 }

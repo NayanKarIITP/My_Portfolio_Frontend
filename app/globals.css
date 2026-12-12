@@ -3,83 +3,49 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Night indigo palette with one lime accent (used sparingly). */
 :root {
-  --background: #09090b;
-  --background-solid: #09090b;
-  --foreground: #ededef;
-  --card: #111114;
-  --card-foreground: #ededef;
-  --popover: #111114;
-  --popover-foreground: #ededef;
-  --primary: #c6f24e;
-  --primary-foreground: #0b0b0c;
-  --secondary: #1a1a1f;
-  --secondary-foreground: #ededef;
-  --muted: #1a1a1f;
-  --muted-foreground: #9b9ba5;
-  --accent: #c6f24e;
-  --accent-foreground: #0b0b0c;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.09);
-  --input: rgba(255, 255, 255, 0.06);
-  --ring: rgba(198, 242, 78, 0.55);
-  --chart-1: #c6f24e;
-  --chart-2: #7dd3fc;
-  --chart-3: #f59e0b;
-  --chart-4: #ef4444;
-  --chart-5: #a78bfa;
-  --radius: 0.875rem;
-  --sidebar: #09090b;
-  --sidebar-foreground: #ededef;
-  --sidebar-primary: #c6f24e;
-  --sidebar-primary-foreground: #0b0b0c;
-  --sidebar-accent: #1a1a1f;
-  --sidebar-accent-foreground: #ededef;
-  --sidebar-border: rgba(255, 255, 255, 0.09);
-  --sidebar-ring: rgba(198, 242, 78, 0.55);
-}
-
-.dark {
-  --background: #09090b;
-  --background-solid: #09090b;
-  --foreground: #ededef;
-  --card: #111114;
-  --card-foreground: #ededef;
-  --popover: #111114;
-  --popover-foreground: #ededef;
-  --primary: #c6f24e;
-  --primary-foreground: #0b0b0c;
-  --secondary: #1a1a1f;
-  --secondary-foreground: #ededef;
-  --muted: #1a1a1f;
-  --muted-foreground: #9b9ba5;
-  --accent: #c6f24e;
-  --accent-foreground: #0b0b0c;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.09);
-  --input: rgba(255, 255, 255, 0.06);
-  --ring: rgba(198, 242, 78, 0.55);
-  --chart-1: #c6f24e;
-  --chart-2: #7dd3fc;
-  --chart-3: #f59e0b;
-  --chart-4: #ef4444;
-  --chart-5: #a78bfa;
-  --radius: 0.875rem;
-  --sidebar: #09090b;
-  --sidebar-foreground: #ededef;
-  --sidebar-primary: #c6f24e;
-  --sidebar-primary-foreground: #0b0b0c;
-  --sidebar-accent: #1a1a1f;
-  --sidebar-accent-foreground: #ededef;
-  --sidebar-border: rgba(255, 255, 255, 0.09);
-  --sidebar-ring: rgba(198, 242, 78, 0.55);
+  --background: #110f2e;
+  --background-solid: #110f2e;
+  --foreground: #ecebff;
+  --card: #17143f;
+  --card-foreground: #ecebff;
+  --popover: #17143f;
+  --popover-foreground: #ecebff;
+  --primary: #d4f74c;
+  --primary-foreground: #110f2e;
+  --secondary: #201c55;
+  --secondary-foreground: #ecebff;
+  --muted: #221e58;
+  --muted-foreground: #aaa6d8;
+  --accent: #d4f74c;
+  --accent-foreground: #110f2e;
+  --destructive: #f87171;
+  --destructive-foreground: #110f2e;
+  --border: rgba(170, 166, 216, 0.2);
+  --input: rgba(170, 166, 216, 0.28);
+  --ring: rgba(212, 247, 76, 0.55);
+  --chart-1: #d4f74c;
+  --chart-2: #9c8ff0;
+  --chart-3: #f5b84c;
+  --chart-4: #f87171;
+  --chart-5: #6ee7b7;
+  --radius: 0.25rem;
+  --sidebar: #110f2e;
+  --sidebar-foreground: #ecebff;
+  --sidebar-primary: #d4f74c;
+  --sidebar-primary-foreground: #110f2e;
+  --sidebar-accent: #201c55;
+  --sidebar-accent-foreground: #ecebff;
+  --sidebar-border: rgba(170, 166, 216, 0.2);
+  --sidebar-ring: rgba(212, 247, 76, 0.55);
+  --link: #c9c2ff;
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-newsreader), Georgia, serif;
   --color-background: var(--background-solid);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -124,82 +90,67 @@
   }
   body {
     background: var(--background);
-    @apply text-foreground relative overflow-x-hidden antialiased;
+    @apply text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
   }
   ::selection {
-    background: rgba(198, 242, 78, 0.3);
+    background: rgba(212, 247, 76, 0.3);
     color: #ffffff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
   }
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 4.5rem;
 }
 
-/* Faint engineering grid that fades out toward the bottom of the page */
-.bg-grid {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+/* Inline text link: underline that darkens on hover, like a printed document */
+.link {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: rgba(201, 194, 255, 0.35);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.15s;
+}
+.link:hover {
+  text-decoration-color: currentColor;
 }
 
-.text-gradient {
-  background: linear-gradient(90deg, #c6f24e 0%, #7dd3fc 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Faint pixel-dot texture behind the whole page */
+.pixel-texture {
+  background-color: var(--background);
+  background-image: radial-gradient(rgba(170, 166, 216, 0.09) 1px, transparent 1.2px);
+  background-size: 6px 6px;
 }
 
-/* Small mono eyebrow label used above section titles */
-.eyebrow {
+/* Uppercase monospace label, e.g. "■ EXPERIENCE" */
+.label {
   font-family: var(--font-geist-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--primary);
+  color: var(--muted-foreground);
 }
 
-::-webkit-scrollbar {
-  width: 8px;
+/* Small expandable "details" blocks used in the project write-ups */
+details > summary {
+  list-style: none;
+  cursor: pointer;
 }
-::-webkit-scrollbar-track {
-  background: var(--background-solid);
+details > summary::-webkit-details-marker {
+  display: none;
 }
-::-webkit-scrollbar-thumb {
-  background: #2a2a31;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #3a3a43;
+details[open] .chevron {
+  transform: rotate(90deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* CSS-only entrance for above-the-fold content: visible even before JavaScript loads/hydrates. */
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.reveal {
-  animation: reveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: var(--d, 0ms);
 }

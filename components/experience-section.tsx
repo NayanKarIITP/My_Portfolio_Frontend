@@ -1,136 +1,110 @@
-"use client"
+import { Section, StackLine } from "@/components/section-heading"
 
-import { motion } from "framer-motion"
-import { SectionHeading } from "@/components/section-heading"
-
-type Point = { lead?: string; text: string }
-
-const experience: {
-  role: string
-  company: string
-  meta: string
-  period: string
-  current?: boolean
-  points: Point[]
-  stack: string[]
-}[] = [
+const jobs = [
   {
-    role: "AI & Backend Intern",
     company: "NYX",
-    meta: "Onsite · Bangalore",
-    period: "Oct 2026 – Dec 2026",
-    current: true,
+    role: "AI & Backend Intern",
+    where: "Bangalore, onsite",
+    period: "Oct – Dec 2026",
     points: [
-      {
-        lead: "Selective multi-agent edit orchestration.",
-        text: "Built deterministic edit-impact classification (classify_edit_impact) in campaign_orchestrator (Python), routing campaign plan revisions (timeline, location, targeting, budget splits, ad copy and creatives) to targeted planner agents or zero-LLM patches, while escalating structural and large budget shifts (≤ 0.5× / ≥ 2.0×) to full workflow re-runs.",
-      },
-      {
-        lead: "LLM intent parsing & vision quality control.",
-        text: "Engineered structured brief and review-edit parsing in CampaignBrain (AsyncOpenAI) with deterministic fast-paths for complete briefs, model-aware reasoning parameter routing and automated multi-update repair passes; paired with fail-open multimodal Vision-LLM text QC (check_rendered_text) in nyx_pixeo to verify generated ad headlines and CTAs glyph-by-glyph.",
-      },
-      {
-        lead: "Pre-launch policy auto-repair & keyword guardrails.",
-        text: "Implemented deterministic pre-launch Google Ads policy sanitization (repairGoogleAdsPolicyRisks) in the Fastify/TypeScript backend to strip unverified claims, rewrite restricted personalization copy and disable sensitive lead-form targeting, alongside Python keyword enrichment filters that remove generic buzzwords, sentence fragments and internal system IDs.",
-      },
+      <>
+        Built the edit-impact classifier (<code>classify_edit_impact</code>) in the campaign orchestrator. When a user
+        revises a campaign plan, it decides whether the change can be patched without calling an LLM, sent only to the
+        planner agent that owns it (timeline, location, targeting, budget, ad copy or creatives), or needs a full
+        re-run, as with structural changes or budget shifts of 0.5× or less and 2× or more.
+      </>,
+      <>
+        Wrote the brief and review-edit parsing in CampaignBrain (AsyncOpenAI): fast paths that skip the model when a
+        brief is already complete, reasoning settings chosen per model, and repair passes for edits that contain
+        several updates. Added a vision-LLM check (<code>check_rendered_text</code>) in nyx_pixeo that reads each
+        generated ad and verifies the headline and CTA letter by letter. It fails open, so an outage in the check never
+        blocks a campaign.
+      </>,
+      <>
+        Added pre-launch Google Ads policy repair (<code>repairGoogleAdsPolicyRisks</code>) to the Fastify/TypeScript
+        backend. It removes unverified claims, rewrites restricted personalization copy and turns off sensitive
+        lead-form targeting. Also wrote Python keyword filters that drop generic buzzwords, sentence fragments and
+        internal system IDs.
+      </>,
     ],
-    stack: ["Python", "TypeScript", "Fastify", "AsyncOpenAI", "Multi-agent", "Vision LLM"],
+    stack: ["Python", "TypeScript", "Fastify", "OpenAI API", "Multi-agent systems"],
   },
   {
-    role: "AI/ML Intern",
     company: "TalentXM",
-    meta: "Healthcare AI",
-    period: "May 2026 – Aug 2026",
+    role: "AI/ML Intern",
+    where: "Healthcare",
+    period: "May – Aug 2026",
     points: [
-      {
-        text: "Developed an AI-powered Claims Analysis Genie using Workato Agentic Studio, MCP Skills, Optum APIs and OpenAI to automate end-to-end denied healthcare claim analysis.",
-      },
-      {
-        text: "Built and orchestrated 5 modular automation workflows for payer resolution, claim status retrieval, denial detail extraction, AI-powered classification and intelligent claim routing.",
-      },
-      {
-        text: "Designed reusable MCP Skills and conversational AI workflows that generate structured claim analysis reports with CARC/RARC codes, recoverability scores, appeal eligibility and actionable recommendations.",
-      },
+      <>
+        Built a Claims Analysis Genie on Workato Agentic Studio that analyzes denied healthcare claims from start to
+        finish, using MCP Skills, Optum APIs and OpenAI.
+      </>,
+      <>
+        Split the process into five workflows: payer resolution, claim status lookup, denial detail extraction, AI
+        classification and claim routing.
+      </>,
+      <>
+        Wrote reusable MCP Skills that produce a structured report for each claim, with CARC/RARC codes, a
+        recoverability score, appeal eligibility and recommended next steps.
+      </>,
     ],
-    stack: ["Workato Agentic Studio", "MCP", "OpenAI", "Optum APIs"],
+    stack: ["Workato Agentic Studio", "MCP", "OpenAI API", "Optum APIs"],
   },
   {
-    role: "Research Intern",
     company: "IIT Patna",
-    meta: "Soft Skills Assessment Platform",
-    period: "Jun 2025 – Oct 2025",
+    role: "Research Intern",
+    where: "Soft skills assessment platform",
+    period: "Jun – Oct 2025",
     points: [
-      {
-        text: "Architected a full-stack Soft Skills Assessment Platform using Next.js, Tailwind CSS, Prisma and SQLite, managing 270+ assessment questions across multiple modules.",
-      },
-      {
-        text: "Created an admin management system covering module/question CRUD, user-role management, bulk Excel uploads and assessment configuration.",
-      },
-      {
-        text: "Automated Excel import/export pipelines for MCQ and open-ended questions with database synchronization and feature-based scoring.",
-      },
+      <>
+        Built a full-stack assessment platform with Next.js, Tailwind CSS, Prisma and SQLite that holds 270+ questions
+        across several modules.
+      </>,
+      <>Built the admin side: module and question management, user roles, bulk Excel upload and test settings.</>,
+      <>
+        Wrote Excel import and export for multiple-choice and open-ended questions, kept in sync with the database,
+        with scoring by skill.
+      </>,
     ],
-    stack: ["Next.js", "Tailwind CSS", "Prisma", "SQLite", "RBAC"],
+    stack: ["Next.js", "Tailwind CSS", "Prisma", "SQLite"],
+    link: { label: "Source", url: "https://github.com/NayanKarIITP/Soft_Skill_Assessment" },
   },
 ]
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="px-5 py-24">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading eyebrow="01 · Experience" title="Where I've shipped" />
+    <Section id="experience" title="Experience">
+      <div className="space-y-12">
+        {jobs.map((job) => (
+          <article key={job.company}>
+            <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+              <h3 className="text-lg font-semibold">
+                {job.company}
+                <span className="font-normal text-muted-foreground"> · {job.role}</span>
+              </h3>
+              <p className="whitespace-nowrap text-sm tabular-nums text-muted-foreground">{job.period}</p>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              {job.where}
+              {job.link && (
+                <>
+                  {" · "}
+                  <a href={job.link.url} target="_blank" rel="noopener noreferrer" className="link">
+                    {job.link.label}
+                  </a>
+                </>
+              )}
+            </p>
 
-        <ol className="relative space-y-6 border-l border-border pl-6 sm:pl-10">
-          {experience.map((job, i) => (
-            <motion.li
-              key={job.company}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: i * 0.05 }}
-              className="relative"
-            >
-              <span
-                className={`absolute -left-[31px] top-7 h-3 w-3 rounded-full border-2 border-background sm:-left-[47px] ${
-                  job.current ? "bg-primary shadow-[0_0_0_4px_rgba(198,242,78,0.15)]" : "bg-white/30"
-                }`}
-              />
-              <div className="rounded-2xl border border-border bg-card/60 p-6 transition-colors hover:border-white/20 sm:p-7">
-                <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-                  <div>
-                    <h3 className="text-xl font-semibold">
-                      {job.role} <span className="text-muted-foreground">@</span>{" "}
-                      <span className="text-primary">{job.company}</span>
-                    </h3>
-                    <p className="mt-0.5 text-sm text-muted-foreground">{job.meta}</p>
-                  </div>
-                  <span className="font-mono text-xs text-muted-foreground sm:pt-1.5">{job.period}</span>
-                </div>
-
-                <ul className="mt-5 space-y-3">
-                  {job.points.map((p, j) => (
-                    <li key={j} className="flex gap-3 text-[15px] leading-relaxed text-foreground/80">
-                      <span className="mt-[9px] h-1 w-1 flex-shrink-0 rounded-full bg-primary" />
-                      <span>
-                        {p.lead && <strong className="font-semibold text-foreground">{p.lead} </strong>}
-                        {p.text}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-5 flex flex-wrap gap-1.5">
-                  {job.stack.map((t) => (
-                    <span key={t} className="rounded-md bg-white/[0.05] px-2 py-1 font-mono text-[11px] text-muted-foreground">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.li>
-          ))}
-        </ol>
+            <ul className="mt-4 list-disc space-y-2.5 pl-5 leading-relaxed marker:text-muted-foreground/60 [&_code]:rounded [&_code]:bg-muted [&_code]:px-[3px] [&_code]:font-mono [&_code]:text-[0.85em]">
+              {job.points.map((p, i) => (
+                <li key={i}>{p}</li>
+              ))}
+            </ul>
+            <StackLine items={job.stack} />
+          </article>
+        ))}
       </div>
-    </section>
+    </Section>
   )
 }

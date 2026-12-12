@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/Resume_NK.pdf",
+      "destination": "https://drive.google.com/file/d/1IhZRNERaTbhBOXn9wIP1J5dnm-Oy12fh/view",
+      "permanent": false
+    },
+    {
+      "source": "/resume",
+      "destination": "https://drive.google.com/file/d/1IhZRNERaTbhBOXn9wIP1J5dnm-Oy12fh/view",
+      "permanent": false
+    }
+  ]
+}

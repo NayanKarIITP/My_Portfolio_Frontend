@@ -1,11 +1,10 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { AnimatePresence, motion } from "framer-motion"
 import { FaWhatsapp } from "react-icons/fa"
 import { whatsappLink } from "@/lib/site"
 
-/** Floating "Chat on WhatsApp" button, shown once the visitor scrolls past the hero. */
+/** Floating WhatsApp button, shown once the visitor scrolls past the intro. */
 export function WhatsAppFab() {
   const [visible, setVisible] = useState(false)
 
@@ -17,26 +16,18 @@ export function WhatsAppFab() {
   }, [])
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.a
-          href={whatsappLink()}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat with Nayan on WhatsApp"
-          initial={{ opacity: 0, scale: 0.6, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.6, y: 20 }}
-          whileHover={{ scale: 1.06 }}
-          className="group fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-[#25D366] p-3.5 text-[#06290f] shadow-[0_10px_30px_-6px_rgba(37,211,102,0.7)] sm:bottom-7 sm:right-7"
-        >
-          <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#25D366] opacity-25" />
-          <FaWhatsapp className="h-7 w-7" />
-          <span className="hidden max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold transition-all duration-300 group-hover:max-w-40 group-hover:pr-1.5 sm:inline">
-            Chat with me
-          </span>
-        </motion.a>
-      )}
-    </AnimatePresence>
+    <a
+      href={whatsappLink()}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Message Nayan on WhatsApp"
+      title="Message me on WhatsApp"
+      tabIndex={visible ? 0 : -1}
+      className={`fixed bottom-5 right-5 z-40 grid h-13 w-13 place-items-center rounded-full bg-[#1fa855] text-white shadow-lg shadow-black/15 transition-all duration-300 hover:bg-[#178a45] sm:bottom-6 sm:right-6 ${
+        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+      }`}
+    >
+      <FaWhatsapp className="h-7 w-7" />
+    </a>
   )
 }
