@@ -1,31 +1,32 @@
-import { Github, Linkedin } from "lucide-react"
+import { Github, Linkedin, Mail } from "lucide-react"
+import { SiLeetcode } from "react-icons/si"
+import { site } from "@/lib/site"
 
 export function Footer() {
   return (
-    <footer className="bg-card border-t border-border py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col sm:flex-row justify-between items-center">
-          <p className="text-muted-foreground text-sm mb-4 sm:mb-0">© 2025 Nayan Kar. All Rights Reserved.</p>
-          <div className="flex space-x-4">
+    <footer className="border-t border-border px-5 py-10">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
+        <p className="text-sm text-muted-foreground">
+          © 2026 {site.name} · {site.role} · {site.location}
+        </p>
+        <div className="flex items-center gap-4 text-muted-foreground">
+          {[
+            { href: site.github, icon: Github, label: "GitHub" },
+            { href: site.linkedin, icon: Linkedin, label: "LinkedIn" },
+            { href: site.leetcode, icon: SiLeetcode, label: "LeetCode" },
+            { href: `mailto:${site.email}`, icon: Mail, label: "Email" },
+          ].map(({ href, icon: Icon, label }) => (
             <a
-              href="https://github.com/NayanKarIITP"
+              key={label}
+              href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
+              aria-label={label}
+              className="transition-colors hover:text-primary"
             >
-              <Github className="h-5 w-5" />
-              <span className="sr-only">GitHub</span>
+              <Icon className="h-4 w-4" />
             </a>
-            <a
-              href="https://linkedin.com/in/nayankar"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-            >
-              <Linkedin className="h-5 w-5" />
-              <span className="sr-only">LinkedIn</span>
-            </a>
-          </div>
+          ))}
         </div>
       </div>
     </footer>

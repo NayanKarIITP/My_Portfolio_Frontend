@@ -1,259 +1,100 @@
 "use client"
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Github } from "lucide-react"
-import { motion, easeOut } from "framer-motion" // Import motion and easeOut from framer-motion
+import { motion } from "framer-motion"
+import { ArrowUpRight, Github } from "lucide-react"
+import { SectionHeading } from "@/components/section-heading"
+import { site } from "@/lib/site"
 
 const projects = [
-  // {
-  //   title: "Full-Stack ORM Platform",
-  //   description:
-  //     "A comprehensive platform for real-time brand monitoring and sentiment analysis, built with a web scraping engine and a dynamic analytics dashboard.",
-  //   technologies: ["Next.js", "Node.js", "Express.js", "MongoDB", "Web Scraping", "REST APIs", "JWT"],
-  //   links: [
-  //     { label: "Frontend", url: "https://github.com/NayanKarIITP/ORM_Frontend" },
-  //     { label: "Backend", url: "https://github.com/NayanKarIITP/ORM_Backend" },
-  //   ],
-  // },
-  {
-    title: "DocIQ — Multimodal RAG System",
-    description:
-      "A powerful multimodal Retrieval-Augmented Generation (RAG) system that processes text, images, and tables using advanced embeddings, vector search, and LLM fine-tuning for high-accuracy responses.",
-    technologies: [
-      "Python",
-      "FastAPI",
-      "Streamlit",
-      "Qdrant",
-      "Gemini API",
-      "Docker",
-      "LoRA",
-      "DPO",
-      "RAG",
-      "LLMs"
-    ],
-    links: [
-      { label: "GitHub", url: "https://github.com/NayanKarIITP/DocIQ-/" }
-    ],
-  },
-
   {
     title: "AI Career Copilot",
     description:
-      "An AI-powered career assistant that analyzes resumes, tracks behavioral signals, and provides real-time interview feedback using computer vision and machine learning techniques.",
-    technologies: [
-      "Python",
-      "OpenCV",
-      "MediaPipe",
-      "Gemini API",
-      "MongoDB",
-      "Machine Learning"
-    ],
+      "Career assistant that analyzes resumes, tracks behavioral signals and gives real-time interview feedback using computer vision.",
+    tags: ["Python", "OpenCV", "MediaPipe", "Gemini API", "MongoDB"],
     links: [
+      { label: "Live", url: "https://carrier-copilot.vercel.app/" },
       { label: "Frontend", url: "https://github.com/NayanKarIITP/CarrierCopilot_Frontend" },
       { label: "Backend", url: "https://github.com/NayanKarIITP/CarrierCopilot" },
-      { label: "Live Demo", url: "https://carrier-copilot.vercel.app/" },
     ],
   },
-{
-  title: "AI-Powered Soft Skills Assessment Platform",
-  description:
-    "Led a 4-member team under IIT Patna to build an AI-powered soft skills assessment platform. Developed the assessment engine, RBAC-based Admin & Student portals, automated scoring, feature-wise analytics, and scalable database architecture.",
-  technologies: [
-    "Next.js",
-    "TypeScript",
-    "Prisma ORM",
-    "PostgreSQL",
-    "Node.js",
-    "RBAC",
-    "REST APIs",
-  ],
-  links: [
-    { label: "Live Demo", url: "YOUR_LIVE_LINK" },
-    { label: "GitHub", url: "YOUR_GITHUB_LINK" },
-  ],
-},
   {
     title: "Financial Sentiment Stock Predictor",
     description:
-      "An end-to-end machine learning system that predicts stock price movement using financial news sentiment and technical indicators, with explainability and real-time dashboard integration.",
-    technologies: [
-      "Python",
-      "XGBoost",
-      "FinBERT",
-      "FastAPI",
-      "Streamlit",
-      "MLflow",
-      "SHAP"
-    ],
-    links: [
-      { label: "GitHub", url: "https://github.com/NayanKarIITP/financial-sentiment-predictor" }
-    ],
+      "End-to-end ML system predicting stock movement from FinBERT news sentiment and technical indicators, with SHAP explainability and MLflow tracking.",
+    tags: ["Python", "XGBoost", "FinBERT", "FastAPI", "MLflow", "SHAP"],
+    links: [{ label: "GitHub", url: "https://github.com/NayanKarIITP/financial-sentiment-predictor" }],
+  },
+  {
+    title: "Soft Skills Assessment Platform",
+    description:
+      "IIT Patna research project: 270+ questions across modules, admin CRUD, role management, bulk Excel import/export and feature-based scoring.",
+    tags: ["Next.js", "Prisma", "SQLite", "Tailwind CSS", "RBAC"],
+    links: [{ label: "GitHub", url: "https://github.com/NayanKarIITP/Soft_Skill_Assessment" }],
   },
   {
     title: "TechTribe — Developer Social Platform",
-    description:
-      "A social platform for developers to connect, collaborate on projects, and chat in real-time about technical skills.",
-    technologies: ["React", "Node.js", "Express.js", "MongoDB", "Web Sockets"],
+    description: "Social platform for developers to connect, collaborate on projects and chat in real time.",
+    tags: ["React", "Node.js", "Express.js", "MongoDB", "WebSockets"],
     links: [
-      { label: "Web App", url: "https://github.com/NayanKarIITP/DevTinde_Web" },
+      { label: "Live", url: "https://techtribe-delta.vercel.app/" },
+      { label: "Web", url: "https://github.com/NayanKarIITP/DevTinde_Web" },
       { label: "Server", url: "https://github.com/NayanKarIITP/devTinder" },
-      { label: "Live Demo", url: "https://techtribe-delta.vercel.app/" },
     ],
-  },
-  {
-    title: "Movie Recommender System",
-    description:
-      "A machine learning model that suggests movies to users based on their viewing history and content-based filtering.",
-    technologies: ["Python", "Pandas", "Scikit-learn", "Machine Learning"],
-    links: [{ label: "GitHub", url: "https://github.com/NayanKarIITP/Movie-Recommender-System_Ml" }],
-  },
-  {
-    title: "E-Commerce Profitability Prediction",
-    description:
-      "A data-driven model to predict the profitability of e-commerce products using various features and machine learning algorithms.",
-    technologies: ["Python", "NumPy", "Pandas", "Machine Learning"],
-    links: [{ label: "GitHub", url: "https://github.com/NayanKarIITP/E-Commerce_Profitability_Prediction" }],
-  },
-  {
-    title: "Hospital Management System",
-    description:
-      "A console-based application for managing patient records, appointments, and hospital resources, focusing on efficient data handling.",
-    technologies: ["C++", "Data Structures"],
-    links: [{ label: "GitHub", url: "https://github.com/NayanKarIITP/Hospital-Management" }],
   },
 ]
 
-// Animation variants for the main grid container
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15, // Stagger the animation of individual project cards
-      delayChildren: 0.2,
-    },
-  },
-}
-
-// Animation variants for each project card
-const cardVariants = {
-  hidden: { opacity: 0, y: 50, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.5,
-      ease: easeOut, // Use the imported easeOut function
-    },
-  },
-}
-
-// Animation variants for technology tags
-const techTagVariants = {
-  hidden: { opacity: 0, scale: 0.8 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.3,
-      ease: easeOut, // Use the imported easeOut function
-    },
-  },
-}
-
 export function ProjectsSection() {
   return (
-    <section id="projects" className="py-20 px-4 sm:px-6 lg:px-8 bg-card/50 relative overflow-hidden">
-      <div className="max-w-6xl mx-auto">
-        <motion.h2
-          className="text-3xl sm:text-4xl font-bold text-center mb-12"
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.6 }}
-        >
-          Featured <span className="text-primary">Projects</span>
-        </motion.h2>
+    <section id="projects" className="px-5 py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading eyebrow="03 · More projects" title="Other things I've built" />
 
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }} // Animate when 10% of the grid is visible
-        >
-          {projects.map((project) => (
+        <div className="grid gap-4 md:grid-cols-2">
+          {projects.map((p, i) => (
             <motion.div
-              key={project.title}
-              variants={cardVariants}
-              whileHover={{
-                y: -5, // Lift effect
-                boxShadow: "0 10px 20px rgba(0, 0, 0, 0.2), 0 0 30px rgba(100, 255, 218, 0.2)", // Enhanced glow shadow
-                transition: { duration: 0.2 },
-              }}
+              key={p.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.45, delay: (i % 2) * 0.08 }}
+              className="group flex flex-col rounded-2xl border border-border bg-card/60 p-6 transition-colors hover:border-white/20"
             >
-              <Card className="bg-card border-border hover:border-primary/50 transition-colors duration-300 h-full flex flex-col">
-                <CardHeader>
-                  <CardTitle className="text-lg font-semibold text-foreground">{project.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4 flex-grow flex flex-col justify-between">
-                  <p className="text-muted-foreground text-sm leading-relaxed">{project.description}</p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech) => (
-                      <motion.span
-                        key={tech}
-                        variants={techTagVariants} // Apply animation to each tag
-                        className="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium border border-primary/20 hover:bg-primary/20 transition-colors cursor-default"
-                      >
-                        {tech}
-                      </motion.span>
-                    ))}
-                  </div>
-
-                  {project.links.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {project.links.map((link) => (
-                        <motion.div key={link.label} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                          <Button size="sm" variant="outline" className="text-xs bg-transparent" asChild>
-                            <a href={link.url} target="_blank" rel="noopener noreferrer">
-                              <Github className="h-3.5 w-3.5 mr-1" /> {/* Slightly larger icon */}
-                              {link.label}
-                            </a>
-                          </Button>
-                        </motion.div>
-                      ))}
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
+              <h3 className="text-lg font-semibold">{p.title}</h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-foreground/70">{p.description}</p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {p.tags.map((t) => (
+                  <span key={t} className="rounded-md bg-white/[0.05] px-2 py-1 font-mono text-[11px] text-muted-foreground">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <div className="mt-5 flex flex-wrap gap-4 border-t border-border pt-4 text-sm">
+                {p.links.map((l) => (
+                  <a
+                    key={l.url}
+                    href={l.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    {l.label === "Live" ? null : <Github className="h-3.5 w-3.5" />}
+                    {l.label}
+                    <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                ))}
+              </div>
             </motion.div>
           ))}
-        </motion.div>
-        {/* === START: NEW SECTION === */}
-        <motion.div
-          className="text-center mt-16" // Added margin-top for spacing
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.8 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+        </div>
+
+        <a
+          href={site.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
-          <h3 className="text-xl font-semibold mb-4 text-foreground">
-            Want to See More?
-          </h3>
-          <p className="text-muted-foreground mb-6 max-w-md mx-auto">
-            Check out my GitHub profile for a full list of my projects, contributions, and coding activity.
-          </p>
-          <Button asChild size="lg">
-            <a href="https://github.com/NayanKarIITP" target="_blank" rel="noopener noreferrer">
-              <Github className="h-4 w-4 mr-2" />
-              Explore More on GitHub
-            </a>
-          </Button>
-        </motion.div>
-        {/* === END: NEW SECTION === */}
+          <Github className="h-4 w-4" /> More on GitHub <ArrowUpRight className="h-3.5 w-3.5" />
+        </a>
       </div>
     </section>
   )

@@ -1,168 +1,135 @@
-
 "use client"
 
-import { Card, CardContent } from "@/components/ui/card"
-import { Calendar } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { motion } from "framer-motion"
+import { SectionHeading } from "@/components/section-heading"
 
-// Data for the experience item, including a new `technologies` array
-const experience = [
+type Point = { lead?: string; text: string }
+
+const experience: {
+  role: string
+  company: string
+  meta: string
+  period: string
+  current?: boolean
+  points: Point[]
+  stack: string[]
+}[] = [
   {
-    title: "AI/ML Intern",
+    role: "AI & Backend Intern",
+    company: "NYX",
+    meta: "Onsite · Bangalore",
+    period: "Oct 2026 – Dec 2026",
+    current: true,
+    points: [
+      {
+        lead: "Selective multi-agent edit orchestration.",
+        text: "Built deterministic edit-impact classification (classify_edit_impact) in campaign_orchestrator (Python), routing campaign plan revisions (timeline, location, targeting, budget splits, ad copy and creatives) to targeted planner agents or zero-LLM patches, while escalating structural and large budget shifts (≤ 0.5× / ≥ 2.0×) to full workflow re-runs.",
+      },
+      {
+        lead: "LLM intent parsing & vision quality control.",
+        text: "Engineered structured brief and review-edit parsing in CampaignBrain (AsyncOpenAI) with deterministic fast-paths for complete briefs, model-aware reasoning parameter routing and automated multi-update repair passes; paired with fail-open multimodal Vision-LLM text QC (check_rendered_text) in nyx_pixeo to verify generated ad headlines and CTAs glyph-by-glyph.",
+      },
+      {
+        lead: "Pre-launch policy auto-repair & keyword guardrails.",
+        text: "Implemented deterministic pre-launch Google Ads policy sanitization (repairGoogleAdsPolicyRisks) in the Fastify/TypeScript backend to strip unverified claims, rewrite restricted personalization copy and disable sensitive lead-form targeting, alongside Python keyword enrichment filters that remove generic buzzwords, sentence fragments and internal system IDs.",
+      },
+    ],
+    stack: ["Python", "TypeScript", "Fastify", "AsyncOpenAI", "Multi-agent", "Vision LLM"],
+  },
+  {
+    role: "AI/ML Intern",
     company: "TalentXM",
-    period: "June 2026 - Present",
-    description: [
-      "Built AI-powered healthcare automation workflows using Workato Agentic Studio and MCP Skills.",
-      "Integrated Availity and Optum REST APIs for claims processing, payer resolution, and denial management.",
-      "Developed rule-based automation for denial classification, appeal routing, testing, and deployment.",
-      "Collaborated on building scalable AI workflows to streamline healthcare revenue cycle operations."
+    meta: "Healthcare AI",
+    period: "May 2026 – Aug 2026",
+    points: [
+      {
+        text: "Developed an AI-powered Claims Analysis Genie using Workato Agentic Studio, MCP Skills, Optum APIs and OpenAI to automate end-to-end denied healthcare claim analysis.",
+      },
+      {
+        text: "Built and orchestrated 5 modular automation workflows for payer resolution, claim status retrieval, denial detail extraction, AI-powered classification and intelligent claim routing.",
+      },
+      {
+        text: "Designed reusable MCP Skills and conversational AI workflows that generate structured claim analysis reports with CARC/RARC codes, recoverability scores, appeal eligibility and actionable recommendations.",
+      },
     ],
-    technologies: [
-      "Workato",
-      "MCP Skills",
-      "REST APIs",
-      "Availity API",
-      "Optum API",
-      "Healthcare AI",
-      "Automation",
-      "Agentic AI"
-    ],
+    stack: ["Workato Agentic Studio", "MCP", "OpenAI", "Optum APIs"],
   },
-
   {
-    title: "Software Engineer Intern",
-    company: "ProdeskIT",
-    period: "January 2026 - May 2026",
-    description: [
-      "Developed REST APIs and backend services using Node.js, Express.js, and MongoDB.",
-      "Built data preprocessing pipelines for machine learning workflows.",
-      "Optimized database queries and backend APIs to improve system performance.",
-      "Collaborated on scalable backend development for AI-powered applications."
+    role: "Research Intern",
+    company: "IIT Patna",
+    meta: "Soft Skills Assessment Platform",
+    period: "Jun 2025 – Oct 2025",
+    points: [
+      {
+        text: "Architected a full-stack Soft Skills Assessment Platform using Next.js, Tailwind CSS, Prisma and SQLite, managing 270+ assessment questions across multiple modules.",
+      },
+      {
+        text: "Created an admin management system covering module/question CRUD, user-role management, bulk Excel uploads and assessment configuration.",
+      },
+      {
+        text: "Automated Excel import/export pipelines for MCQ and open-ended questions with database synchronization and feature-based scoring.",
+      },
     ],
-    technologies: [
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "REST APIs",
-      "Python",
-      "Machine Learning",
-      "Backend Development"
-    ],
-  },
-
-  {
-    title: "Research Intern",
-    company: "Indian Institute of Technology Patna (Under Prof. Joydeep Chandra)",
-    period: "June 2025 - September 2025",
-    description: [
-      "Developed backend services and assessment workflows for an AI-powered soft skills assessment platform.",
-      "Designed feature-based assessment logic, question tagging, and automated scoring.",
-      "Implemented scalable REST APIs, RBAC, and analytics dashboards.",
-      "Built feature-wise student performance evaluation modules for communication and language skills."
-    ],
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Node.js",
-      "Prisma ORM",
-      "PostgreSQL",
-      "REST APIs",
-      "RBAC",
-      "Backend Development"
-    ],
+    stack: ["Next.js", "Tailwind CSS", "Prisma", "SQLite", "RBAC"],
   },
 ]
+
 export function ExperienceSection() {
-  const [isVisible, setIsVisible] = useState(false)
-  const sectionRef = useRef<HTMLDivElement>(null)
-
-  // This effect observes the component and sets `isVisible` to true
-  // when it enters the viewport, triggering the animation.
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-          observer.unobserve(entry.target) // Stop observing after animation triggers once
-        }
-      },
-      { threshold: 0.2 }, // Trigger animation when 20% of the component is visible
-    )
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current)
-    }
-
-    return () => {
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-      if (sectionRef.current) {
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        observer.unobserve(sectionRef.current)
-      }
-    }
-  }, [])
-
   return (
-    <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12">
-          Professional <span className="text-primary">Experience</span>
-        </h2>
+    <section id="experience" className="px-5 py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading eyebrow="01 · Experience" title="Where I've shipped" />
 
-        <div ref={sectionRef} className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-primary/30"></div>
-
-          {/* Animated Experience Card */}
-          {experience.map((item, index) => (
-            <Card
-              key={`${item.title}-${index}`}
-              className={`ml-12 bg-card border-border transition-all duration-700 ease-out group hover:border-primary/50 ${
-                isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
-              } mb-8 last:mb-0`}
+        <ol className="relative space-y-6 border-l border-border pl-6 sm:pl-10">
+          {experience.map((job, i) => (
+            <motion.li
+              key={job.company}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: i * 0.05 }}
+              className="relative"
             >
-              <CardContent className="p-6">
-                {/* Animated Timeline Node */}
-                <div
-                  className={`absolute -left-8 top-6 w-4 h-4 bg-primary rounded-full border-4 border-background transition-transform duration-500 delay-300 group-hover:scale-110 ${
-                    isVisible ? "scale-100" : "scale-0"
-                  }`}
-                ></div>
-
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
-                  <h3 className="text-xl font-semibold text-foreground">{item.title}</h3>
-                  <div className="flex items-center text-muted-foreground text-sm mt-1 sm:mt-0">
-                    <Calendar className="h-4 w-4 mr-1.5" />
-                    {item.period}
+              <span
+                className={`absolute -left-[31px] top-7 h-3 w-3 rounded-full border-2 border-background sm:-left-[47px] ${
+                  job.current ? "bg-primary shadow-[0_0_0_4px_rgba(198,242,78,0.15)]" : "bg-white/30"
+                }`}
+              />
+              <div className="rounded-2xl border border-border bg-card/60 p-6 transition-colors hover:border-white/20 sm:p-7">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <h3 className="text-xl font-semibold">
+                      {job.role} <span className="text-muted-foreground">@</span>{" "}
+                      <span className="text-primary">{job.company}</span>
+                    </h3>
+                    <p className="mt-0.5 text-sm text-muted-foreground">{job.meta}</p>
                   </div>
+                  <span className="font-mono text-xs text-muted-foreground sm:pt-1.5">{job.period}</span>
                 </div>
 
-                <p className="text-primary font-medium mb-3">{item.company}</p>
-
-                <ul className="space-y-2 text-muted-foreground mb-4">
-                  {item.description.map((point, index) => (
-                    <li key={index} className="flex items-start">
-                      <span className="w-2 h-2 bg-primary rounded-full mt-2 mr-3 flex-shrink-0"></span>
-                      {point}
+                <ul className="mt-5 space-y-3">
+                  {job.points.map((p, j) => (
+                    <li key={j} className="flex gap-3 text-[15px] leading-relaxed text-foreground/80">
+                      <span className="mt-[9px] h-1 w-1 flex-shrink-0 rounded-full bg-primary" />
+                      <span>
+                        {p.lead && <strong className="font-semibold text-foreground">{p.lead} </strong>}
+                        {p.text}
+                      </span>
                     </li>
                   ))}
                 </ul>
 
-                {/* Highlighted Technologies Section */}
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {item.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1 bg-primary/10 text-primary text-sm font-medium rounded-full border border-primary/20 cursor-default hover:bg-primary/20 transition-colors"
-                    >
-                      {tech}
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {job.stack.map((t) => (
+                    <span key={t} className="rounded-md bg-white/[0.05] px-2 py-1 font-mono text-[11px] text-muted-foreground">
+                      {t}
                     </span>
                   ))}
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   )

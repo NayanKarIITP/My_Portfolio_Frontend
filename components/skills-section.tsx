@@ -1,134 +1,69 @@
-
-
-
 "use client"
 
-import { Card, CardContent } from "@/components/ui/card"
-import { Code, Brain, Server, Globe, Cpu } from "lucide-react"
 import { motion } from "framer-motion"
+import { Brain, Code2, Database, Server, Wrench } from "lucide-react"
+import { SectionHeading } from "@/components/section-heading"
 
-const skillCategories = [
+const groups = [
   {
-    title: "Programming Languages",
-    icon: Code,
-    skills: ["Python", "C++", "JavaScript"],
-  },
-  {
-    title: "Data Science & ML",
+    title: "AI / ML",
     icon: Brain,
-    skills: ["Machine Learning", "Deep Learning","NLP", "Langchain", "NumPy", "Pandas", "Scikit-learn", "TensorFlow", "Matplotlib"],
+    skills: ["LLMs", "OpenAI API", "MCP", "RAG", "LangChain", "LangGraph", "Qdrant", "Fine-tuning (LoRA, DPO)", "RAGAS", "Workato"],
   },
   {
-    title: "Backend Development",
+    title: "Backend",
     icon: Server,
-    skills: ["Node.js", "Express.js", "MongoDB", "REST APIs","PostgreSQL", "SQLAlchemy", "FastAPI"],
+    skills: ["FastAPI", "Node.js", "Express.js", "Fastify", "Next.js", "REST APIs", "Microservices", "Async programming", "Server-Sent Events", "Pub/Sub", "Auth (JWT, RBAC)", "API integration"],
   },
-  // {
-  //   title: "Frontend Development",
-  //   icon: Globe,
-  //   skills: ["React", "Next.js", "HTML", "CSS", "WebSockets"],
-  // },
+  { title: "Languages", icon: Code2, skills: ["Python", "TypeScript", "C++", "SQL"] },
+  { title: "Databases & Caching", icon: Database, skills: ["PostgreSQL", "Redis", "MongoDB", "SQLite", "Prisma"] },
   {
-    title: "Core CS & Design",
-    icon: Cpu,
-    skills: ["Data Structures & Algorithms (C++)", "UI/UX Design"],
+    title: "DevOps & Testing",
+    icon: Wrench,
+    skills: ["Docker", "Docker Compose", "nginx", "GitHub Actions (CI/CD)", "Git", "pytest", "k6", "Prometheus", "Postman"],
   },
 ]
 
-// Animation variants for the main container to stagger children
-const gridContainerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-    },
-  },
-}
-
-// Animation variants for each card
-const cardVariants = {
-  hidden: { opacity: 0, y: 50, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.5,
-      ease: "easeOut", // use a valid string easing
-    },
-  },
-}
-
-// Animation variants for individual skill items within a card
-const skillItemVariants = {
-  hidden: { opacity: 0, x: -20 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.4,
-    },
-  },
-}
-
 export default function SkillsSection() {
   return (
-    <section id="skills" className="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      <div className="max-w-6xl mx-auto">
-        <motion.h2
-          className="text-4xl sm:text-5xl font-bold text-center mb-16 text-white"
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.6 }}
-        >
-          Technical <span className="text-primary">Skills</span>
-        </motion.h2>
+    <section id="skills" className="px-5 py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading eyebrow="04 · Skills" title="Tools I use to ship" />
 
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          variants={gridContainerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-        >
-          {skillCategories.map((category) => {
-            const IconComponent = category.icon
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-6">
+          {groups.map((g, i) => {
+            const Icon = g.icon
+            // First two groups are the widest: they're the core of what I do.
+            const span = i < 2 ? "lg:col-span-3" : "lg:col-span-2"
             return (
               <motion.div
-                key={category.title}
-                variants={cardVariants}
-                whileHover={{ scale: 1.05, y: -8, transition: { type: "spring", stiffness: 300 } }}
+                key={g.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.45, delay: i * 0.05 }}
+                className={`rounded-2xl border border-border bg-card/60 p-6 ${span}`}
               >
-                <Card className="bg-card/20 border-primary/20 hover:border-primary/50 transition-colors duration-300 backdrop-blur-sm h-full">
-                  <CardContent className="p-6">
-                    <div className="flex items-center mb-6">
-                      <IconComponent className="h-8 w-8 text-primary mr-3 flex-shrink-0" />
-                      <h3 className="text-xl font-semibold text-white">{category.title}</h3>
-                    </div>
-                    <motion.div
-                      className="space-y-2"
-                      // This creates a nested stagger effect for the skills inside each card
-                      variants={gridContainerVariants}
+                <div className="mb-4 flex items-center gap-2.5">
+                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary/10 text-primary">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <h3 className="font-semibold">{g.title}</h3>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {g.skills.map((s) => (
+                    <span
+                      key={s}
+                      className="rounded-lg border border-border bg-white/[0.03] px-2.5 py-1.5 text-sm text-foreground/85 transition-colors hover:border-primary/40 hover:text-foreground"
                     >
-                      {category.skills.map((skill) => (
-                        <motion.div
-                          key={skill}
-                          className="flex items-center space-x-3 p-2 rounded-lg"
-                          variants={skillItemVariants}
-                        >
-                          <div className="w-2 h-2 bg-primary rounded-full flex-shrink-0"></div>
-                          <span className="text-white/90 font-medium">{skill}</span>
-                        </motion.div>
-                      ))}
-                    </motion.div>
-                  </CardContent>
-                </Card>
+                      {s}
+                    </span>
+                  ))}
+                </div>
               </motion.div>
             )
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

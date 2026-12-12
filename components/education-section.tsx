@@ -1,128 +1,122 @@
 "use client"
 
-import { Card, CardContent } from "@/components/ui/card"
-import { GraduationCap, Award } from "lucide-react"
-import { motion, easeOut } from "framer-motion"
+import { motion } from "framer-motion"
+import { Award, GraduationCap, Trophy, Code2, BadgeCheck } from "lucide-react"
+import { SectionHeading } from "@/components/section-heading"
+import { site } from "@/lib/site"
 
-// Animation variants for the main container to stagger its children
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-      delayChildren: 0.1,
-    },
+const achievements = [
+  { icon: Trophy, title: "Google Big Code 2026", text: "Advanced to the second phase." },
+  { icon: Award, title: "IIT Patna Merit Scholarship", text: "2023 – present." },
+  {
+    icon: Code2,
+    title: "LeetCode 1684 · top 14.48%",
+    text: "Global rank 1931, 450+ problems solved.",
+    href: site.leetcode,
   },
-}
+]
 
-// Animation variants for individual items sliding in
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: easeOut, // use the imported easing function
-    },
-  },
-}
+const certifications = ["Workato Foundations Level 1 (2026)", "Oracle AI Foundations Associate", "Decode DSA in C++"]
+
+const coursework = [
+  "Data Structures & Algorithms",
+  "DBMS",
+  "Operating Systems",
+  "Computer Networks",
+  "Machine Learning",
+  "Deep Learning",
+]
 
 export function EducationSection() {
   return (
-    <motion.section
-      id="education"
-      className="py-20 px-4 sm:px-6 lg:px-8"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-      variants={containerVariants}
-    >
-      <div className="max-w-4xl mx-auto">
-        <motion.h2
-          className="text-3xl sm:text-4xl font-bold text-center mb-12"
-          variants={itemVariants}
-        >
-          <span className="text-primary">Education</span>
-        </motion.h2>
+    <section id="education" className="px-5 py-24">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading eyebrow="05 · Education & achievements" title="Foundations" />
 
-        <motion.div className="space-y-6" variants={containerVariants}>
-          {/* Main Degree Card */}
-          <motion.div variants={itemVariants}>
-            <Card className="bg-card border-border hover:border-primary/40 transition-colors">
-              <CardContent className="p-6">
-                <div className="flex items-start space-x-4">
-                  <motion.div
-                    animate={{ y: [0, -4, 0] }} // Gentle bobbing animation
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                  >
-                    <GraduationCap className="h-8 w-8 text-primary flex-shrink-0" />
-                  </motion.div>
-                  <div className="flex-1">
-                    <h3 className="text-xl font-semibold text-foreground mb-2">
-                      Bachelor of Science in Computer Science and Data Analytics
-                    </h3>
-                    <p className="text-primary font-medium mb-2">Indian Institute of Technology (IIT Patna)</p>
-                    <motion.div
-                      className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm"
-                      variants={containerVariants} // Nested stagger for the scores
-                    >
-                      <motion.div className="flex items-center" variants={itemVariants}>
-                        <Award className="h-4 w-4 text-secondary mr-2 flex-shrink-0" />
-                        <span className="text-muted-foreground">Current SPI: </span>
-                        <span className="font-semibold text-foreground ml-1">9.75</span>
-                      </motion.div>
-                      <motion.div className="flex items-center" variants={itemVariants}>
-                        <Award className="h-4 w-4 text-secondary mr-2 flex-shrink-0" />
-                        <span className="text-muted-foreground">CGPA: </span>
-                        <span className="font-semibold text-foreground ml-1">8.50</span>
-                      </motion.div>
-                    </motion.div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+        <div className="grid gap-4 lg:grid-cols-5">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.45 }}
+            className="rounded-2xl border border-border bg-card/60 p-7 lg:col-span-3"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary">
+                <GraduationCap className="h-5 w-5" />
+              </span>
+              <span className="font-mono text-xs text-muted-foreground">2023 – 2027 (expected)</span>
+            </div>
+            <h3 className="mt-5 text-xl font-semibold">Indian Institute of Technology Patna</h3>
+            <p className="mt-1 text-foreground/80">B.S. in Computer Science and Data Analytics</p>
+            <p className="mt-4 inline-flex items-baseline gap-2 rounded-lg border border-primary/30 bg-primary/[0.07] px-3 py-1.5">
+              <span className="font-mono text-xl font-semibold text-primary">8.50</span>
+              <span className="text-sm text-muted-foreground">/ 10 CPI</span>
+            </p>
+            <p className="mt-6 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Relevant coursework</p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {coursework.map((c) => (
+                <span key={c} className="rounded-md bg-white/[0.05] px-2 py-1 text-xs text-foreground/80">
+                  {c}
+                </span>
+              ))}
+            </div>
           </motion.div>
 
-          {/* Secondary Education Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <motion.div
-              variants={itemVariants}
-              whileHover={{ y: -5, scale: 1.03 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            >
-              <Card className="bg-card border-border h-full">
-                <CardContent className="p-6">
-                  <h4 className="text-lg font-semibold text-foreground mb-2">Higher Secondary Education</h4>
-                  <div className="flex items-center">
-                    <Award className="h-4 w-4 text-secondary mr-2 flex-shrink-0" />
-                    <span className="text-muted-foreground">Score: </span>
-                    <span className="font-semibold text-foreground ml-1">88.9%</span>
+          <div className="flex flex-col gap-4 lg:col-span-2">
+            {achievements.map((a, i) => {
+              const Icon = a.icon
+              const inner = (
+                <>
+                  <span className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-lg bg-white/[0.05] text-primary">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <p className="font-semibold">{a.title}</p>
+                    <p className="text-sm text-muted-foreground">{a.text}</p>
                   </div>
-                </CardContent>
-              </Card>
-            </motion.div>
+                </>
+              )
+              const cls =
+                "flex items-center gap-4 rounded-2xl border border-border bg-card/60 p-5 transition-colors hover:border-white/20"
+              return (
+                <motion.div
+                  key={a.title}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{ duration: 0.4, delay: i * 0.06 }}
+                >
+                  {a.href ? (
+                    <a href={a.href} target="_blank" rel="noopener noreferrer" className={cls}>
+                      {inner}
+                    </a>
+                  ) : (
+                    <div className={cls}>{inner}</div>
+                  )}
+                </motion.div>
+              )
+            })}
 
             <motion.div
-              variants={itemVariants}
-              whileHover={{ y: -5, scale: 1.03 }}
-              transition={{ type: "spring", stiffness: 300 }}
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.4, delay: 0.2 }}
+              className="rounded-2xl border border-border bg-card/60 p-5"
             >
-              <Card className="bg-card border-border h-full">
-                <CardContent className="p-6">
-                  <h4 className="text-lg font-semibold text-foreground mb-2">Secondary Education</h4>
-                  <div className="flex items-center">
-                    <Award className="h-4 w-4 text-secondary mr-2 flex-shrink-0" />
-                    <span className="text-muted-foreground">Score: </span>
-                    <span className="font-semibold text-foreground ml-1">83%</span>
-                  </div>
-                </CardContent>
-              </Card>
+              <p className="mb-3 flex items-center gap-2 font-semibold">
+                <BadgeCheck className="h-4 w-4 text-primary" /> Certifications
+              </p>
+              <ul className="space-y-1.5 text-sm text-foreground/80">
+                {certifications.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
             </motion.div>
           </div>
-        </motion.div>
+        </div>
       </div>
-    </motion.section>
+    </section>
   )
 }
