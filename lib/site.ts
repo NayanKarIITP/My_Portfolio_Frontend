@@ -15,7 +15,7 @@ export const site = {
   resume: `https://drive.google.com/file/d/${RESUME_DRIVE_ID}/view`,
   resumeDownload: `https://drive.google.com/uc?export=download&id=${RESUME_DRIVE_ID}`,
   github: "https://github.com/NayanKarIITP",
-  linkedin: "https://www.linkedin.com/in/nayan-kar-8221392a8",
+  linkedin: "https://www.linkedin.com/in/nayankar123/",
   leetcode: "https://leetcode.com/u/NayanKar_CS/",
 }
 

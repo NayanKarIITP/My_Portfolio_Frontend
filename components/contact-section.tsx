@@ -5,6 +5,7 @@ import { Check, Copy } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { PANEL, Section, Window } from "@/components/section-heading";
 import { PixelSky } from "@/components/pixel-sky";
+import { profiles } from "@/components/profile-links";
 import { mailtoLink, site, whatsappLink } from "@/lib/site";
 
 // No backend: messages are composed here and sent from the visitor's own WhatsApp or email app.
@@ -109,6 +110,28 @@ export default function ContactSection() {
                 </dd>
               </div>
             </dl>
+
+            <div className="mt-6 border-t border-[#8fa3c4]/25 pt-5">
+              <p className="label">Find me online</p>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-3">
+                {profiles.map(({ label, handle, href, Icon }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2.5 rounded-sm border border-input px-3 py-2.5 transition-colors hover:border-primary hover:bg-primary/10"
+                    >
+                      <Icon className="h-5 w-5 shrink-0 text-primary" />
+                      <span className="min-w-0">
+                        <span className="block text-sm font-medium">{label}</span>
+                        <span className="block truncate text-xs text-muted-foreground">{handle}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </Window>
 

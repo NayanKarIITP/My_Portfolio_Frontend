@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { FaGithub } from "react-icons/fa"
 import { site } from "@/lib/site"
 import { CONTAINER } from "@/components/section-heading"
 
@@ -44,6 +45,16 @@ export function Navigation() {
           </ul>
           <a href="#contact" className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-[#cfe3ff] hover:text-white md:hidden">
             Contact
+          </a>
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            className="inline-flex items-center gap-2 border border-primary bg-primary/10 px-3 py-[0.4rem] font-mono text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-white shadow-[0_0_14px_rgba(47,155,255,0.45)] transition-all hover:bg-primary/25 hover:shadow-[0_0_22px_rgba(47,155,255,0.7)]"
+          >
+            <FaGithub className="h-4 w-4" />
+            <span className="hidden sm:inline">GitHub</span>
           </a>
           <a
             href={site.resume}

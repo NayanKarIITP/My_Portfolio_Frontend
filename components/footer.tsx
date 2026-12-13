@@ -1,5 +1,6 @@
 import { PixelRidge } from "@/components/pixel-gutters"
 import { CONTAINER } from "@/components/section-heading"
+import { ProfileIcons } from "@/components/profile-links"
 import { site } from "@/lib/site"
 
 export function Footer() {
@@ -15,6 +16,7 @@ export function Footer() {
           <p>
             {site.name}, {site.location}
           </p>
+          <ProfileIcons />
           <p>Last updated December 2026</p>
         </div>
       </div>
