@@ -1,15 +1,17 @@
 import { PixelSky } from "@/components/pixel-sky"
 import { CONTAINER, Window } from "@/components/section-heading"
+import { FileText } from "lucide-react"
+import { profiles } from "@/components/profile-links"
 import { site, whatsappLink } from "@/lib/site"
 
-const links = [
-  { label: "Resume", href: site.resume },
+const textLinks = [
   { label: "Email", href: `mailto:${site.email}` },
   { label: "WhatsApp", href: whatsappLink() },
-  { label: "LinkedIn", href: site.linkedin },
-  { label: "GitHub", href: site.github },
-  { label: "LeetCode", href: site.leetcode },
 ]
+
+const btn =
+  "inline-flex items-center gap-2 px-3.5 py-2 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.12em] transition-all"
+const glowBtn = `${btn} border border-primary bg-primary/10 text-white shadow-[0_0_14px_rgba(47,155,255,0.4)] hover:bg-primary/25 hover:shadow-[0_0_22px_rgba(47,155,255,0.7)]`
 
 const facts = [
   { label: "Education", value: "IIT Patna · CPI 8.50" },
@@ -64,8 +66,23 @@ export default function HeroSection() {
                 looking for AI and backend engineering roles.
               </p>
             </div>
-            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem]">
-              {links.map((l) => (
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={site.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${btn} bg-primary text-primary-foreground shadow-[0_0_18px_rgba(47,155,255,0.55)] hover:opacity-90`}
+              >
+                <FileText className="h-4 w-4" /> Resume
+              </a>
+              {profiles.map(({ label, href, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={glowBtn}>
+                  <Icon className="h-4 w-4" /> {label}
+                </a>
+              ))}
+            </div>
+            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[0.95rem]">
+              {textLinks.map((l) => (
                 <li key={l.label}>
                   <a
                     href={l.href}
